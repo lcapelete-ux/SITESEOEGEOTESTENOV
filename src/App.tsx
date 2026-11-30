@@ -28,7 +28,7 @@ import { FOOTER_GROUPS, HEADER_LINKS } from "./pages/nav";
 import LATEST_POSTS from "virtual:blog-latest";
 import gallerySnapshot from "./pages/gallerySnapshot.json";
 
-const pageHref = (slug: string) => `${import.meta.env.BASE_URL}${slug}/`;
+const pageHref = (slug: string) => (slug ? `${import.meta.env.BASE_URL}${slug}/` : import.meta.env.BASE_URL);
 const DECK_IMAGE = `${import.meta.env.BASE_URL}deck-tratado.jpg`;
 
 // Foto da galeria "Nossas Madeiras" (Nº 4): funcionária medindo o topo do poste.
@@ -600,7 +600,7 @@ export default function App() {
               <Logo />
             </a>
 
-            <div className="hidden lg:flex space-x-5 xl:space-x-8 items-center">
+            <div className="hidden lg:flex space-x-3.5 xl:space-x-8 ml-4 items-center">
               {HEADER_LINKS.map((link) => (
                 <a
                   key={link.slug}

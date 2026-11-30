@@ -338,7 +338,7 @@ function rodizioScript(): string {
 
 function renderPage(p: SitePage, ctx: { base: string; css: string[]; gtm: string; noindex: boolean }): string {
   const { base } = ctx;
-  const href = (slug: string) => `${base}${slug}/`;
+  const href = (slug: string) => (slug ? `${base}${slug}/` : base);
   const resolve = (html: string) => html.replace(/\{\{BASE\}\}/g, base).replace(/\{\{WA\}\}/g, wa).replace(/\{\{([a-z0-9/-]+)\}\}/g, (_, slug) => href(bySlug(slug).slug));
   const isFaqPage = p.slug === 'perguntas-frequentes';
   const faq = isFaqPage ? allFaq() : (p.faq ?? []);
@@ -398,7 +398,7 @@ ${ctx.gtm}
 <header class="sticky top-0 w-full z-50 bg-[#183e26]/95 backdrop-blur-md border-b border-[#183e26]">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
 <a href="${base}" aria-label="Eucalyptus Tratados, página inicial">${logoHtml}</a>
-<nav aria-label="Principal" class="hidden lg:flex space-x-5 xl:space-x-8 items-center">${nav}<a href="${href('contato')}" class="bg-[#A1C913] text-[#183e26] px-5 py-2 rounded-full font-bold hover:bg-[#8eb311] transition-colors">Orçamento</a></nav>
+<nav aria-label="Principal" class="hidden lg:flex space-x-3.5 xl:space-x-8 ml-4 items-center">${nav}<a href="${href('contato')}" class="bg-[#A1C913] text-[#183e26] px-5 py-2 rounded-full font-bold hover:bg-[#8eb311] transition-colors">Orçamento</a></nav>
 <details class="lg:hidden relative menu-mobile"><summary class="list-none cursor-pointer text-stone-200 p-2.5 -mr-2.5 rounded-lg" aria-label="Abrir menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
 <nav aria-label="Menu" class="absolute right-0 top-12 w-60 bg-[#183e26] rounded-xl shadow-xl p-3 flex flex-col gap-1">${HEADER_LINKS.map((l) => `<a class="block px-3 py-3 text-stone-100 hover:text-white" href="${href(l.slug)}">${esc(l.name)}</a>`).join('')}<a class="block px-3 py-3 text-[#A1C913] font-bold" href="${href('contato')}">Orçamento</a></nav></details>
 </div>
