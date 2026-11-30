@@ -105,6 +105,9 @@ const porQueCitriodora = `<h2>Por que eucalipto citriodora?</h2>
 const comoMedimos = `<h2>Como medimos as peças</h2>
 <p>Seguimos a <a href="{{norma-nbr-9480}}">norma ABNT NBR 9480</a>: a medida de venda é o <strong>diâmetro do topo</strong>, a ponta mais fina. Um mourão "10 a 12" tem entre 10 e 12 cm na ponta, e a base é ainda mais grossa. Assim você compra pela medida mínima garantida, sem surpresa na entrega.</p>`;
 
+const productCard = (slug: string, image: string, alt: string, categories: string, spec: string, title: string, description: string) =>
+  `<article class="catalog-card" data-categories="${categories}"><img src="${image}" alt="${alt}" loading="lazy" decoding="async" width="640" height="480"><div class="catalog-card-content"><span class="catalog-spec">${spec}</span><h3>${title}</h3><p>${description}</p><a href="{{${slug}}}" class="catalog-link">Ver medidas e pesos <span aria-hidden="true">↗</span></a></div></article>`;
+
 export const PAGES: SitePage[] = [
   // ───────────────────────── PRODUTOS ─────────────────────────
   {
@@ -115,17 +118,21 @@ export const PAGES: SitePage[] = [
       "Catálogo de eucalipto citriodora tratado em autoclave: mourões, esticadores, palanques, postes, varas e madeira serrada, com medidas e pesos.",
     h1: "Produtos de eucalipto citriodora tratado",
     intro:
-      "Todas as peças são de eucalipto citriodora, tratadas em autoclave com CCA conforme a ABNT NBR 9480 e com 10 anos de garantia. Escolha a linha abaixo para ver medidas, pesos e aplicações.",
-    body: `<div class="cards">
-<a class="card" href="{{produtos/mourao-de-eucalipto-tratado}}"><h2>Mourões (2,20m)</h2><p>Para a linha da cerca rural. Do refugo ao super grosso, além de lasca.</p></a>
-<a class="card" href="{{produtos/esticador-de-eucalipto-tratado}}"><h2>Esticadores (2,50m)</h2><p>Para cantos, porteiras e pontos de tensão do arame. De 10 a 32 cm.</p></a>
-<a class="card" href="{{produtos/palanque-de-eucalipto-tratado}}"><h2>Palanques (3,20m a 7m)</h2><p>Currais, mangueiras, porteiras, galpões e estruturas rurais.</p></a>
-<a class="card" href="{{produtos/poste-de-eucalipto-tratado}}"><h2>Postes (8m a 12m)</h2><p>Galpões, coberturas, barracões e estruturas de grande carga.</p></a>
-<a class="card" href="{{produtos/vara-de-eucalipto-tratado}}"><h2>Varas (2,50m a 8m)</h2><p>Peças finas para pergolados, cercas leves, paisagismo e cultivo.</p></a>
-<a class="card" href="{{produtos/madeira-serrada-de-eucalipto}}"><h2>Madeira serrada e outros</h2><p>Caibro, viga, prancha, ripa, ripão, balancim e esteira de bambu.</p></a>
-</div>
+      "De cercas e currais a pergolados e estruturas maiores: encontre a peça certa e veja medidas, pesos e aplicações de cada linha.",
+    body: `<div class="catalog-trust" aria-label="Diferenciais dos produtos"><span>Citriodora tratado em autoclave</span><span>Medidas por linha</span><span>10 anos de garantia</span></div>
+<section class="catalog-section" aria-labelledby="catalog-title"><div class="catalog-heading"><div><span class="catalog-eyebrow">Escolha sua linha</span><h2 id="catalog-title">Produtos por aplicação</h2></div><p>Selecione uma aplicação para encontrar as peças adequadas. Cada produto tem sua tabela completa de medidas e pesos.</p></div>
+<div class="catalog-filters" role="group" aria-label="Filtrar produtos por aplicação"><button type="button" data-filter="todos" aria-pressed="true">Todos os produtos</button><button type="button" data-filter="cercas" aria-pressed="false">Cercas e currais</button><button type="button" data-filter="construcao" aria-pressed="false">Construção</button><button type="button" data-filter="paisagismo" aria-pressed="false">Paisagismo</button></div>
+<div class="catalog-grid">
+${productCard("produtos/mourao-de-eucalipto-tratado", "https://ycnxgshttjdlsyabhcks.supabase.co/storage/v1/object/public/images/gallery/1782393756817-r2fhz.webp", "Cerca rural com mourões de eucalipto citriodora tratado", "cercas", "2,20 m · 4 a 14 cm", "Mourões", "Para a linha da cerca rural, da peça fina à super grossa.")}
+${productCard("produtos/esticador-de-eucalipto-tratado", "https://ycnxgshttjdlsyabhcks.supabase.co/storage/v1/object/public/images/gallery/1782393772351-9u2yiq.webp", "Esticadores de eucalipto em canto de cerca", "cercas", "2,50 m · 10 a 32 cm", "Esticadores", "Para cantos, porteiras e pontos de tensão do arame.")}
+${productCard("produtos/palanque-de-eucalipto-tratado", "https://ycnxgshttjdlsyabhcks.supabase.co/storage/v1/object/public/images/gallery/1782394224928-vqda1i.webp", "Toras de eucalipto citriodora tratado empilhadas", "cercas construcao", "3,20 a 7 m · 10 a 32 cm", "Palanques", "Para pergolados, currais, mangueiras e construção civil.")}
+${productCard("produtos/poste-de-eucalipto-tratado", "https://ycnxgshttjdlsyabhcks.supabase.co/storage/v1/object/public/images/gallery/1782393973214-y15ypq.webp", "Pilares de eucalipto em construção de madeira", "construcao", "8 a 12 m · 10 a 32 cm", "Pilares", "Para coberturas e estruturas de grande carga.")}
+${productCard("produtos/vara-de-eucalipto-tratado", "https://ycnxgshttjdlsyabhcks.supabase.co/storage/v1/object/public/images/gallery/1782394008973-khozt.webp", "Pergolado feito com varas de eucalipto tratado", "construcao paisagismo", "2,50 a 8 m · 4 a 12 cm", "Varas", "Para pergolados, cercas leves, paisagismo e cultivo.")}
+${productCard("produtos/madeira-serrada-de-eucalipto", "{{BASE}}deck-tratado.jpg", "Deck de madeira tratada em área rural", "construcao paisagismo", "Decks · tábuas · vigotas", "Madeira serrada e decks", "Tábuas, vigas, pranchas, decks e outras peças tratadas.")}
+</div></section>
+<section class="catalog-measure" aria-labelledby="catalog-measure-title"><div><span class="catalog-eyebrow">Compra sem surpresa</span><h2 id="catalog-measure-title">A medida é feita na ponta da peça.</h2><p>A base é naturalmente mais grossa. Nas páginas de cada produto você encontra o diâmetro do topo e o peso aproximado por medida.</p><a href="{{norma-nbr-9480}}">Entenda como medimos ↗</a></div><img src="{{BASE}}ilustracao-medicao.jpg" alt="Ilustração da medição da base, ponta e comprimento de uma peça de eucalipto" loading="lazy" decoding="async" width="1400" height="943"></section>
 ${porQueCitriodora}
-${comoMedimos}`,
+<script>document.querySelectorAll('.catalog-filters button').forEach(button=>button.addEventListener('click',()=>{const value=button.dataset.filter;document.querySelectorAll('.catalog-filters button').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));document.querySelectorAll('.catalog-card').forEach(card=>{card.hidden=value!=='todos'&&!card.dataset.categories.split(' ').includes(value)})}));</script>`,
     whatsappText: "Olá! Gostaria de um orçamento de eucalipto tratado.",
     related: ["cerca-de-eucalipto-tratado", "construcoes-com-eucalipto-tratado", "perguntas-frequentes"],
   },
