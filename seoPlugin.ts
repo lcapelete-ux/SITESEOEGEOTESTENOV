@@ -403,11 +403,10 @@ ${ctx.gtm}
 <nav aria-label="Menu" class="absolute right-0 top-12 w-60 bg-[#183e26] rounded-xl shadow-xl p-3 flex flex-col gap-1">${HEADER_LINKS.map((l) => `<a class="block px-3 py-3 text-stone-100 hover:text-white" href="${href(l.slug)}">${esc(l.name)}</a>`).join('')}<a class="block px-3 py-3 text-[#A1C913] font-bold" href="${href('contato')}">Orçamento</a></nav></details>
 </div>
 </header>
-<nav aria-label="Você está em" class="max-w-3xl mx-auto px-4 pt-6 text-sm text-stone-600 breadcrumbs">${crumbs}</nav>
-<main id="conteudo" class="max-w-3xl mx-auto px-4 pb-16">
+<nav aria-label="Você está em" class="${p.slug === 'produtos' ? 'max-w-6xl' : 'max-w-3xl'} mx-auto px-4 pt-6 text-sm text-stone-600 breadcrumbs">${crumbs}</nav>
+<main id="conteudo" class="${p.slug === 'produtos' ? 'max-w-6xl products-page' : 'max-w-3xl'} mx-auto px-4 pb-16">
 <article class="conteudo">
-<h1>${esc(p.h1)}</h1>${articleOf(p) ? `\n<p class="nota">${esc(articleOf(p)!.category)} · <time datetime="${articleOf(p)!.date}">${dataPorExtenso(articleOf(p)!.date)}</time>${articleOf(p)!.updated ? ` · atualizado em <time datetime="${articleOf(p)!.updated}">${dataPorExtenso(articleOf(p)!.updated!)}</time>` : ''} · ${articleOf(p)!.readMinutes} min de leitura</p>` : ''}
-<p class="lead">${esc(p.intro)}</p>
+${p.slug === 'produtos' ? `<section class="products-hero" aria-labelledby="products-title"><div class="products-hero-copy"><span class="catalog-eyebrow">Catálogo de madeira tratada</span><h1 id="products-title">${esc(p.h1)}</h1><p>${esc(p.intro)}</p><a href="#catalog-title">Explorar produtos <span aria-hidden="true">↓</span></a></div><img src="https://ycnxgshttjdlsyabhcks.supabase.co/storage/v1/object/public/images/gallery/1782393973214-y15ypq.webp" alt="Estrutura construída com pilares e vigas de eucalipto tratado" width="640" height="480" fetchpriority="high"></section>` : `<h1>${esc(p.h1)}</h1>${articleOf(p) ? `\n<p class="nota">${esc(articleOf(p)!.category)} · <time datetime="${articleOf(p)!.date}">${dataPorExtenso(articleOf(p)!.date)}</time>${articleOf(p)!.updated ? ` · atualizado em <time datetime="${articleOf(p)!.updated}">${dataPorExtenso(articleOf(p)!.updated!)}</time>` : ''} · ${articleOf(p)!.readMinutes} min de leitura</p>` : ''}<p class="lead">${esc(p.intro)}</p>`}
 ${videoHtml(p, base)}
 ${galleryHtml(p)}
 ${resolve(p.body)}
