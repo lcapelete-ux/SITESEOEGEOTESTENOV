@@ -387,13 +387,12 @@ ${comoMedimos}`,
     h1: "Tratamento de eucalipto em autoclave: como funciona",
     intro:
       "O tratamento em autoclave injeta o preservativo CCA sob vácuo e alta pressão dentro das células da madeira. É isso que protege o eucalipto contra cupins, fungos e apodrecimento por muitos anos, mesmo enterrado. Nosso processo tem quatro etapas e segue a ABNT NBR 9480.",
-    body: `<h2>As 4 etapas do nosso tratamento</h2>
-<ol>
-<li><strong>Seleção e preparo:</strong> eucalipto citriodora de áreas de reflorestamento, cortado sob medida e descascado.</li>
-<li><strong>Secagem:</strong> 30 a 60 dias ao ar livre até a umidade ideal. Madeira úmida não absorve bem o preservativo.</li>
-<li><strong>Autoclave (célula cheia):</strong> o vácuo retira ar e umidade das células; em seguida, pressão de até 18 kg/cm² injeta o CCA na madeira.</li>
-<li><strong>Fixação:</strong> 20 dias de repouso para o preservativo se fixar completamente antes da entrega.</li>
-</ol>
+    body: `<section class="treatment-process" id="etapas"><span class="catalog-eyebrow">Do preparo à proteção</span><h2>Quatro etapas. Cuidado em cada detalhe.</h2><div class="treatment-steps">
+<article><span>01</span><h3>Seleção e preparo</h3><p>Eucalipto citriodora de reflorestamento, cortado sob medida e descascado manualmente, preservando o aspecto natural da madeira.</p></article>
+<article><span>02</span><h3>Secagem ao ar livre</h3><p>De 30 a 60 dias de secagem para alcançar a umidade adequada à absorção do preservativo.</p></article>
+<article><span>03</span><h3>Vácuo e pressão</h3><p>Na autoclave, o vácuo retira o ar e a pressão de até 18 kg/cm² promove a impregnação do CCA na madeira.</p></article>
+<article><span>04</span><h3>Fixação e entrega</h3><p>Após o tratamento, são 20 dias de repouso para a fixação do preservativo antes da entrega.</p></article>
+</div></section>
 <h2>O que é o CCA</h2>
 <p>CCA é o preservativo à base de cobre, cromo e arsênio, o mais usado no Brasil para madeira em contato com o solo. O cobre e o arsênio protegem contra fungos e insetos, e o cromo fixa o produto na madeira. Por isso a madeira tratada fica com a cor esverdeada característica.</p>
 <h2 id="laudo">Laudo de retenção de CCA emitido pelo IPT</h2>
