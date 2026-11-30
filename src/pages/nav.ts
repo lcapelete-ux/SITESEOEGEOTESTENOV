@@ -40,6 +40,7 @@ export const FOOTER_GROUPS: { title: string; links: NavLink[] }[] = [
 
 /** Menu principal: o mesmo em todas as páginas (home React e páginas estáticas). */
 export const HEADER_LINKS: NavLink[] = [
+  { slug: "", name: "Início" },
   { slug: "sobre-a-empresa", name: "Sobre" },
   { slug: "produtos", name: "Produtos" },
   { slug: "eucalipto-citriodora", name: "Citriodora" },
