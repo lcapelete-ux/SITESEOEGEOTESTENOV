@@ -63,6 +63,45 @@
 .card h2, .card h3 { margin: 0 0 .4rem; font-size: 1.1rem; font-weight: 700; color: #183e26; }
 .card .nota { margin: 0 0 .4rem; font-size: .8125rem; font-weight: 600; color: var(--color-brand-800); }
 .card p { margin: 0; font-size: .95rem; line-height: 1.55; color: var(--color-stone-700); }
+.products-hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 3rem; margin: 2rem 0 0; padding: clamp(1.7rem, 4vw, 3rem); overflow: hidden; border-radius: 1.4rem; background: #183e26; color: #fff; }
+.products-hero-copy .catalog-eyebrow { color: #cfe684; }
+.conteudo .products-hero h1 { max-width: 15ch; margin: .9rem 0 1rem; color: #fff; font-size: clamp(2.2rem, 4vw, 3.7rem); line-height: 1.08; letter-spacing: -.045em; }
+.conteudo .products-hero p { max-width: 34rem; margin: 0 0 1.5rem; color: #dce9d7; font-size: 1rem; line-height: 1.6; }
+.conteudo .products-hero a { display: inline-flex; align-items: center; gap: .7rem; padding: .75rem 1.2rem; border-radius: 999px; background: #b5cf45; color: #183e26; font-size: .87rem; font-weight: 850; text-decoration: none; }
+.products-hero img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 1rem; background: #f3f5ed; }
+.catalog-trust { display: grid; grid-template-columns: repeat(3, 1fr); margin: 1.2rem 0 4rem; overflow: hidden; border: 1px solid #e1e9db; border-radius: 1rem; background: #f5f8ec; }
+.catalog-trust span { padding: 1rem 1.25rem; color: #31543a; font-size: .88rem; font-weight: 800; }
+.catalog-trust span + span { border-left: 1px solid #e1e9db; }
+.catalog-trust span::before { content: '✓'; margin-right: .65rem; color: #769414; font-size: 1.05rem; }
+.catalog-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 1.3rem; }
+.catalog-eyebrow { color: #6c861a; font-size: .72rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+.conteudo .catalog-heading h2 { margin: .45rem 0 0; color: #183e26; font-size: clamp(2rem, 3.5vw, 3rem); letter-spacing: -.04em; }
+.conteudo .catalog-heading p { max-width: 23rem; margin: 0; font-size: .92rem; line-height: 1.55; }
+.catalog-filters { display: flex; gap: .55rem; flex-wrap: wrap; margin-bottom: 1.35rem; }
+.catalog-filters button { padding: .62rem 1rem; border: 1px solid #cbd8c7; border-radius: 999px; background: #fff; color: #38503d; cursor: pointer; font-size: .81rem; font-weight: 800; transition: background .2s, border-color .2s; }
+.catalog-filters button:hover, .catalog-filters button:focus-visible { border-color: #6e9c45; outline: 2px solid transparent; }
+.catalog-filters button[aria-pressed='true'] { border-color: #183e26; background: #183e26; color: #fff; }
+.catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; }
+.catalog-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; border: 1px solid #dfe8dc; border-radius: 1.1rem; background: #fff; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.catalog-card[hidden] { display: none; }
+.catalog-card:hover { transform: translateY(-3px); border-color: #abc69a; box-shadow: 0 12px 30px rgb(25 65 38 / .1); }
+.catalog-card img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain; background: #e9eee7; }
+.catalog-card-content { display: flex; flex: 1; flex-direction: column; padding: 1.35rem; }
+.catalog-spec { align-self: flex-start; padding: .4rem .65rem; border-radius: 999px; background: #eef4e6; color: #506d16; font-size: .75rem; font-weight: 850; }
+.conteudo .catalog-card h3 { margin: 1rem 0 .5rem; color: #183e26; font-size: 1.35rem; line-height: 1.2; letter-spacing: -.025em; }
+.conteudo .catalog-card p { margin: 0 0 1.5rem; font-size: .91rem; line-height: 1.55; }
+.conteudo a.catalog-link { display: flex; align-items: center; justify-content: space-between; gap: .8rem; width: 100%; margin-top: auto; padding-top: .9rem; border-top: 1px solid #e6ebe3; color: #265833; font-size: .85rem; font-weight: 850; text-decoration: none; }
+.catalog-link span { font-size: 1.2rem; }
+.catalog-link:focus-visible { outline: 3px solid #85a927; outline-offset: 4px; }
+.catalog-measure { display: grid; grid-template-columns: 1fr 1fr; margin: 4.5rem 0; overflow: hidden; border-radius: 1.2rem; background: #eaf1e3; }
+.catalog-measure > div { padding: clamp(1.7rem, 4vw, 3.5rem); }
+.conteudo .catalog-measure h2 { margin: .65rem 0 1rem; color: #183e26; font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.13; letter-spacing: -.035em; }
+.conteudo .catalog-measure p { max-width: 29rem; font-size: .95rem; line-height: 1.6; }
+.conteudo .catalog-measure a { font-weight: 850; }
+.catalog-measure img { display: block; width: 100%; height: 100%; object-fit: contain; background: #fff; }
+@media (max-width: 900px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .products-hero { gap: 1.5rem; } }
+@media (max-width: 640px) { .products-hero { grid-template-columns: 1fr; margin-top: 1.5rem; padding: 1.4rem; } .products-hero img { order: -1; } .catalog-trust { grid-template-columns: 1fr; margin-bottom: 3rem; } .catalog-trust span + span { border-left: 0; border-top: 1px solid #e1e9db; } .catalog-heading { display: block; } .conteudo .catalog-heading p { margin-top: .7rem; } .catalog-filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .4rem; } .catalog-filters button { flex: 0 0 auto; } .catalog-grid, .catalog-measure { grid-template-columns: 1fr; } .catalog-measure { margin: 3rem 0; } .catalog-measure img { order: -1; height: auto; } }
+@media (prefers-reduced-motion: reduce) { .catalog-card, .catalog-filters button { transition: none; } .catalog-card:hover { transform: none; } }
 .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; margin: 2rem 0 3rem; }
 .contact-card { min-width: 0; min-height: 210px; padding: 1.6rem; border-radius: 1.25rem; display: flex; flex-direction: column; align-items: flex-start; border-color: #e1e9db; box-shadow: 0 4px 18px rgb(24 62 38 / .035); transition: transform .2s, box-shadow .2s, border-color .2s; }
 .contact-card:hover { transform: translateY(-3px); border-color: #91ad7e; box-shadow: 0 12px 28px rgb(24 62 38 / .1); }
