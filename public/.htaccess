@@ -1,0 +1,22 @@
+# Redirecionamentos permanentes (301) do site antigo (WordPress) para o site novo.
+# Mantém no Google o histórico das páginas antigas. Funciona na Hostinger (Apache/LiteSpeed).
+# O GitHub Pages ignora este arquivo.
+
+ErrorDocument 404 /404.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Páginas antigas -> páginas equivalentes
+RewriteRule ^blog/cerca-de-eucalipto-tratado/?$ /cerca-de-eucalipto-tratado/ [R=301,L]
+RewriteRule ^construcao-civil/?$ /construcoes-com-eucalipto-tratado/ [R=301,L]
+RewriteRule ^blog/madeira-autoclavada/?$ /tratamento-em-autoclave/ [R=301,L]
+RewriteRule ^blog/madeiras-para-construcao-civil-conheca-os-principais-tipos/?$ /construcoes-com-eucalipto-tratado/ [R=301,L]
+RewriteRule ^blog/madeira-tratada/?$ /eucalipto-citriodora/ [R=301,L]
+RewriteRule ^blog/feed/?$ /blog/ [R=301,L]
+RewriteRule ^index\.php$ / [R=301,L]
+
+# Cópias da home geradas pelos botões de WhatsApp do site antigo (/?whatsapp=1&source=...)
+RewriteCond %{QUERY_STRING} (^|&)whatsapp=1(&|$)
+RewriteRule ^$ /? [R=301,L]
+</IfModule>
