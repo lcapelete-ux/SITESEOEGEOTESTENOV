@@ -328,6 +328,14 @@ function faqHtml(items: PageFaq[], title: string): string {
 }
 
 
+
+// Google Tag Manager (carregado só após a primeira interação, para não pesar no desempenho).
+const GTM_IDS = ['GTM-PL4TFGKB', 'GTM-MXXZJT9F'];
+const gtmHead = () =>
+  `<script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,ids){var ok=false,ev=['scroll','mousemove','touchstart','keydown','click'];function go(){if(ok)return;ok=true;ev.forEach(function(e){w.removeEventListener(e,go)});w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0];ids.forEach(function(i){var j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})}ev.forEach(function(e){w.addEventListener(e,go,{passive:true})});w.addEventListener('load',function(){setTimeout(go,10000)})})(window,document,'script','dataLayer',${JSON.stringify(GTM_IDS)});</script>`;
+const gtmBody = () =>
+  GTM_IDS.map((i) => `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${i}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`).join('');
+
 function rodizioScript(): string {
   const url = process.env.VITE_SUPABASE_URL;
   const key = process.env.VITE_SUPABASE_ANON_KEY;
@@ -372,6 +380,7 @@ function renderPage(p: SitePage, ctx: { base: string; css: string[]; gtm: string
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+${gtmHead()}
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <meta name="robots" content="${ctx.noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}">
@@ -393,7 +402,7 @@ ${ctx.css.map((c) => `<link rel="stylesheet" href="${base}${c}">`).join('\n')}
 ${pageLd(p, faq)}
 ${ctx.gtm}
 </head>
-<body class="bg-white text-stone-800 antialiased">
+<body class="bg-white text-stone-800 antialiased">${gtmBody()}
 <a href="#conteudo" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 bg-white text-stone-900 px-4 py-2 rounded">Pular para o conteúdo</a>
 <header class="sticky top-0 w-full z-50 bg-[#183e26]/95 backdrop-blur-md border-b border-[#183e26]">
 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
