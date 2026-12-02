@@ -34,7 +34,10 @@ export async function proximoVendedor(source: string, message?: string): Promise
  * redirecionada assim que o banco responde.
  */
 export async function abrirWhatsApp(source: string, text?: string): Promise<void> {
-  const janela = window.open("", "_blank");
+  // No celular não abrimos janela em branco: ela quebra a abertura do aplicativo do WhatsApp.
+  // Lá, a própria página segue para o link assim que o banco responde.
+  const celular = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
+  const janela = celular ? null : window.open("", "_blank");
   const fone = await proximoVendedor(source, text);
   const url = `https://wa.me/${fone}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
   if (janela) janela.location.href = url;
