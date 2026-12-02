@@ -22,17 +22,19 @@
           events.forEach(function (e) { w.removeEventListener(e, loadGTM); });
           w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
           var f = d.getElementsByTagName(s)[0],
-              j = d.createElement(s),
               dl = l != 'dataLayer' ? '&l=' + l : '';
-          j.async = true;
-          j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-          f.parentNode.insertBefore(j, f);
+          [].concat(i).forEach(function (id) {
+            var j = d.createElement(s);
+            j.async = true;
+            j.src = 'https://www.googletagmanager.com/gtm.js?id=' + id + dl;
+            f.parentNode.insertBefore(j, f);
+          });
         }
         // Carrega no primeiro sinal de interação do usuário...
         events.forEach(function (e) { w.addEventListener(e, loadGTM, { passive: true }); });
         // ...ou como garantia, alguns segundos após a página aparecer.
         w.addEventListener('load', function () { setTimeout(loadGTM, 10000); });
-      })(window, document, 'script', 'dataLayer', 'GTM-PDCM58V');
+      })(window, document, 'script', 'dataLayer', ['GTM-PDCM58V', 'GTM-MXXZJT9F']);
     </script>
     <!-- End Google Tag Manager -->
     <!-- Critical hero stays local to avoid a third-party request. -->
@@ -69,6 +71,8 @@
   <body>
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PDCM58V"
+    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MXXZJT9F"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <!-- End Google Tag Manager (noscript) -->
     <div id="hero-poster" aria-hidden="true">
