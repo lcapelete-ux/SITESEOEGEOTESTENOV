@@ -342,6 +342,7 @@ ${comoMedimos}`,
 <tr><td>Indicação</td><td>Postes, esticadores, currais e estruturas</td><td>Usos mais leves</td></tr>
 </tbody></table></div>
 <p>Rachaduras não são só estética: uma trinca profunda expõe o cerne não tratado e abre caminho para fungos e cupins. Entre as espécies que comparamos (grandis, urograndis, saligna e cloeziana), a cloeziana é a que mais racha na nossa experiência. Na nossa experiência, ela também pesa cerca de 3 vezes menos que o citriodora e é bem mais fraca. Escolher a espécie certa protege o investimento.</p>
+<p>Quer o comparativo completo? Veja <a href="{{blog/especies-de-eucalipto-citriodora-cloeziana-saligna}}">as diferenças entre citriodora, cloeziana, saligna e grandis</a>.</p>
 <p>Muita gente tenta resolver o rachamento com chapinhas metálicas anti-rachadura. Na nossa experiência, elas não resolvem. O citriodora não precisa delas. Veja como isso aparece na prática em <a href="{{cerca-de-eucalipto-tratado}}">cerca de eucalipto tratado</a>.</p>
 <h2>Como reconhecer</h2>
 <p>A árvore de citriodora tem casca lisa, que se solta em placas, e folhas com aroma cítrico forte, de onde vem o nome. Na madeira tratada, a densidade se percebe no peso: uma peça de citriodora pesa mais que outra do mesmo tamanho de espécie mais leve.</p>
@@ -490,7 +491,8 @@ ${comoMedimos}`,
 <p>A cerca sofre com sol, chuva, umidade do solo e pressão dos animais. O citriodora praticamente não racha e é mais resistente, e o tratamento em autoclave protege a parte enterrada contra cupins e apodrecimento. Resultado: menos mourão quebrado e menos retrabalho.</p>
 <h2>Sem chapinhas anti-rachadura</h2>
 <p>Em muitas espécies de eucalipto, o mourão racha na hora de fixar o arame com grampo, e é comum colocar chapinhas metálicas anti-rachadura. Na nossa experiência, elas não adiantam. O <a href="{{eucalipto-citriodora}}">citriodora</a> praticamente não racha e dispensa essas chapas: você grampeia o arame e a madeira segura.</p>
-<p>É o contrário da cloeziana, que na nossa experiência pesa cerca de 3 vezes menos que o citriodora, é mais fraca e, numa cerca, racha só de encostar o grampo.</p>`,
+<p>É o contrário da cloeziana, que na nossa experiência pesa cerca de 3 vezes menos que o citriodora, é mais fraca e, numa cerca, racha só de encostar o grampo.</p>
+<p>Compare todas as espécies em <a href="{{blog/especies-de-eucalipto-citriodora-cloeziana-saligna}}">citriodora, cloeziana e saligna: qual escolher</a>.</p>`,
     faq: [
       {
         q: "Preciso de chapinha anti-rachadura no mourão?",
