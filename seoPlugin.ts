@@ -330,7 +330,7 @@ function faqHtml(items: PageFaq[], title: string): string {
 
 
 // Google Tag Manager (carregado só após a primeira interação, para não pesar no desempenho).
-const GTM_IDS = ['GTM-PL4TFGKB', 'GTM-MXXZJT9F'];
+const GTM_IDS = ['GTM-PDCM58V', 'GTM-MXXZJT9F'];
 const gtmHead = () =>
   `<script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,ids){var ok=false,ev=['scroll','mousemove','touchstart','keydown','click'];function go(){if(ok)return;ok=true;ev.forEach(function(e){w.removeEventListener(e,go)});w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0];ids.forEach(function(i){var j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f)})}ev.forEach(function(e){w.addEventListener(e,go,{passive:true})});w.addEventListener('load',function(){setTimeout(go,10000)})})(window,document,'script','dataLayer',${JSON.stringify(GTM_IDS)});</script>`;
 const gtmBody = () =>
