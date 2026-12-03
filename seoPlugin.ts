@@ -88,6 +88,14 @@ const galleryOf = (p: SitePage) => PAGE_PHOTOS[galleryPageOf(p)?.key ?? ''] ?? [
 function videoHtml(p: SitePage, base: string): string {
   const v = p.video;
   if (!v) return '';
+  const passos = `<details class="video-passos"><summary>Passo a passo do vídeo, em texto</summary><ol>${v.chapters
+    .map((c) => `<li><strong>${esc(c.title)}</strong> (${esc(c.time)}): ${esc(c.text)}</li>`)
+    .join('')}</ol></details>`;
+  if (v.youtube) {
+    return `<section class="video-sec" aria-labelledby="video-titulo"><h2 id="video-titulo">${esc(v.heading)}</h2>
+<a class="video-yt" href="https://youtu.be/${v.youtube}" target="_blank" rel="noopener" aria-label="Assistir no YouTube: ${esc(v.title)}"><img src="${base}${v.poster}" alt="" loading="lazy" width="1280" height="720"><span class="video-yt-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></span><span class="video-yt-label">Assistir no YouTube</span></a>
+${passos}</section>`;
+  }
   return `<section class="video-sec" aria-labelledby="video-titulo"><h2 id="video-titulo">${esc(v.heading)}</h2>
 <video controls preload="none" playsinline poster="${base}${v.poster}" width="1280" height="720" aria-label="${esc(v.title)}">
 <source src="${base}${v.file}" type="video/mp4">
@@ -304,7 +312,7 @@ function pageLd(p: SitePage, faq: PageFaq[]): string {
       name: p.video.title,
       description: p.video.description,
       thumbnailUrl: `${SITE}${p.video.poster}`,
-      contentUrl: `${SITE}${p.video.file}`,
+      ...(p.video.youtube ? { embedUrl: `https://www.youtube.com/embed/${p.video.youtube}`, url: `https://youtu.be/${p.video.youtube}` } : { contentUrl: `${SITE}${p.video.file}` }),
       uploadDate: p.video.uploadDate,
       duration: `PT${Math.floor(p.video.seconds / 60)}M${p.video.seconds % 60}S`,
       inLanguage: 'pt-BR',
@@ -448,7 +456,7 @@ ${rodizioScript()}
 function sitemap(): string {
   const urls = [
     `<url><loc>${SITE}</loc><lastmod>${[CONTENT_UPDATED, ...POSTS.map((x) => x.article.date)].sort().pop()}</lastmod><image:image><image:loc>${SITE}og-image.jpg</image:loc></image:image><image:image><image:loc>${SITE}citriodora-optimized.webp</image:loc></image:image></url>`,
-    ...ALL.map((p) => `<url><loc>${pageUrl(p.slug)}</loc><lastmod>${modifiedOf(p as Partial<BlogPost>)}</lastmod>${p.video ? `<video:video><video:thumbnail_loc>${SITE}${p.video.poster}</video:thumbnail_loc><video:title>${esc(p.video.title)}</video:title><video:description>${esc(p.video.description)}</video:description><video:content_loc>${SITE}${p.video.file}</video:content_loc><video:duration>${p.video.seconds}</video:duration></video:video>` : ''}${galleryOf(p).map((img) => `<image:image><image:loc>${esc(img.url)}</image:loc></image:image>`).join('')}</url>`),
+    ...ALL.map((p) => `<url><loc>${pageUrl(p.slug)}</loc><lastmod>${modifiedOf(p as Partial<BlogPost>)}</lastmod>${p.video ? `<video:video><video:thumbnail_loc>${SITE}${p.video.poster}</video:thumbnail_loc><video:title>${esc(p.video.title)}</video:title><video:description>${esc(p.video.description)}</video:description>${p.video.youtube ? `<video:player_loc>https://www.youtube.com/embed/${p.video.youtube}</video:player_loc>` : `<video:content_loc>${SITE}${p.video.file}</video:content_loc>`}<video:duration>${p.video.seconds}</video:duration></video:video>` : ''}${galleryOf(p).map((img) => `<image:image><image:loc>${esc(img.url)}</image:loc></image:image>`).join('')}</url>`),
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
