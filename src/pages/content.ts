@@ -27,6 +27,7 @@ export interface SitePage {
 
 export interface PageVideo {
   file: string; // ex.: "videos/tratamento-em-autoclave.mp4" (dentro de public/)
+  youtube?: string; // se informado, a página mostra só o link do YouTube (sem o arquivo de vídeo)
   poster: string; // imagem de capa (dentro de public/)
   title: string;
   description: string;
@@ -365,6 +366,7 @@ ${comoMedimos}`,
     nav: "Tratamento em autoclave",
     video: {
       file: "videos/tratamento-em-autoclave.mp4",
+      youtube: "ucfEW2QjivU",
       poster: "videos/tratamento-em-autoclave-capa.webp",
       title: "Como o eucalipto é tratado em autoclave: simulação 3D e imagens reais",
       description: "Animação 3D do tratamento do eucalipto em autoclave, em 7 passos (carregamento, vácuo inicial, entrada do preservativo, impregnação sob pressão, retorno da solução, vácuo final e fixação), seguida de imagens reais da saída da madeira da autoclave.",
