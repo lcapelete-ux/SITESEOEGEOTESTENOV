@@ -1,0 +1,8 @@
+# Colocar este arquivo como .htaccess na pasta do subdomínio new.eucalyptustratados.com.br
+# (Hostinger > Arquivos > public_html/new ou a pasta indicada em Subdomínios).
+# Manda qualquer endereço do subdomínio para o mesmo endereço no domínio principal,
+# para o Google parar de ver duas cópias do site.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(.*)$ https://eucalyptustratados.com.br/$1 [R=301,L]
+</IfModule>
