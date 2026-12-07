@@ -1,22 +1,111 @@
-# Redirecionamentos permanentes (301) do site antigo (WordPress) para o site novo.
-# Mantém no Google o histórico das páginas antigas. Funciona na Hostinger (Apache/LiteSpeed).
+# Eucalyptus Tratados — configuração do servidor (Hostinger, Apache/LiteSpeed).
 # O GitHub Pages ignora este arquivo.
+# Nada aqui altera o visual do site: só endereços, cache e cabeçalhos de segurança.
 
 ErrorDocument 404 /404.html
 
+# ───────────────────────── Redirecionamentos (301) ─────────────────────────
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
-# Páginas antigas -> páginas equivalentes
+# 1. Domínio único: www -> sem www (sempre em HTTPS)
+RewriteCond %{HTTP_HOST} ^www\.eucalyptustratados\.com\.br$ [NC]
+RewriteRule ^(.*)$ https://eucalyptustratados.com.br/$1 [R=301,L]
+
+# 2. Páginas do site antigo (WordPress) -> páginas equivalentes do site novo
 RewriteRule ^blog/cerca-de-eucalipto-tratado/?$ /cerca-de-eucalipto-tratado/ [R=301,L]
 RewriteRule ^construcao-civil/?$ /construcoes-com-eucalipto-tratado/ [R=301,L]
 RewriteRule ^blog/madeira-autoclavada/?$ /tratamento-em-autoclave/ [R=301,L]
 RewriteRule ^blog/madeiras-para-construcao-civil-conheca-os-principais-tipos/?$ /construcoes-com-eucalipto-tratado/ [R=301,L]
 RewriteRule ^blog/madeira-tratada/?$ /eucalipto-citriodora/ [R=301,L]
+RewriteRule ^blog/madeira-de-reflorestamento/?$ /sobre-a-empresa/ [R=301,L]
+RewriteRule ^madeira-para-cercas/?$ /cerca-de-eucalipto-tratado/ [R=301,L]
 RewriteRule ^blog/feed/?$ /blog/ [R=301,L]
 RewriteRule ^index\.php$ / [R=301,L]
 
-# Cópias da home geradas pelos botões de WhatsApp do site antigo (/?whatsapp=1&source=...)
+# 3. Páginas da versão anterior (nov/2026) que saíram do ar
+RewriteRule ^eucalipto-tratado/?$ /tratamento-em-autoclave/ [R=301,L]
+RewriteRule ^madeira-para-construcao-rural/?$ /construcoes-com-eucalipto-tratado/ [R=301,L]
+
+# 4. Endereços comuns de sites institucionais
+RewriteRule ^(sobre|sobre-nos|quem-somos|empresa|a-empresa|institucional)/?$ /sobre-a-empresa/ [R=301,L,NC]
+RewriteRule ^(fale-conosco|contatos|orcamento|solicite-orcamento)/?$ /contato/ [R=301,L,NC]
+RewriteRule ^(faq|duvidas|perguntas)/?$ /perguntas-frequentes/ [R=301,L,NC]
+RewriteRule ^(produto|loja|catalogo)/?$ /produtos/ [R=301,L,NC]
+
+# 5. Estruturas típicas do WordPress (categorias, tags, autores, paginação, feeds)
+RewriteRule ^(category|categoria|tag|author)/ /blog/ [R=301,L]
+RewriteRule ^(blog/)?page/[0-9]+/?$ /blog/ [R=301,L]
+RewriteRule ^(comments/)?feed/?$ /blog/ [R=301,L]
+
+# 6. Artigos antigos do blog e produtos antigos sem equivalente direto
+#    (só quando o endereço não existe no site novo)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^blog/.+ /blog/ [R=301,L]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(produto|produtos)/.+ /produtos/ [R=301,L]
+
+# 7. Endereços com parâmetros do WordPress (?p=123, ?page_id=, ?cat=, ?s=) -> home
+RewriteCond %{QUERY_STRING} (^|&)(p|page_id|cat|s|attachment_id)= [NC]
+RewriteRule ^$ /? [R=301,L]
+
+# 8. Cópias da home geradas pelos botões de WhatsApp do site antigo (/?whatsapp=1&source=...)
 RewriteCond %{QUERY_STRING} (^|&)whatsapp=1(&|$)
 RewriteRule ^$ /? [R=301,L]
 </IfModule>
+
+# ───────────────────────── Compressão ─────────────────────────
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/xml application/rss+xml application/javascript text/javascript application/json application/ld+json image/svg+xml
+</IfModule>
+
+# ───────────────────────── Cache no navegador ─────────────────────────
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresDefault "access plus 1 hour"
+ExpiresByType text/html "access plus 0 seconds"
+ExpiresByType application/xml "access plus 1 hour"
+ExpiresByType text/xml "access plus 1 hour"
+ExpiresByType text/plain "access plus 1 hour"
+ExpiresByType text/css "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 year"
+ExpiresByType text/javascript "access plus 1 year"
+ExpiresByType image/jpeg "access plus 30 days"
+ExpiresByType image/png "access plus 30 days"
+ExpiresByType image/webp "access plus 30 days"
+ExpiresByType image/avif "access plus 30 days"
+ExpiresByType image/svg+xml "access plus 30 days"
+ExpiresByType image/x-icon "access plus 30 days"
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType application/pdf "access plus 7 days"
+</IfModule>
+
+<IfModule mod_headers.c>
+# Arquivos do build com hash no nome (/assets/...) nunca mudam: cache longo.
+<FilesMatch "\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+# Páginas HTML sempre revalidadas, para mudanças aparecerem na hora.
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+
+# Cabeçalhos de segurança (não afetam o visual nem o Tag Manager)
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header always set Strict-Transport-Security "max-age=15552000" env=HTTPS
+</IfModule>
+
+# Bloqueia acesso a arquivos sensíveis, se algum for enviado por engano
+<FilesMatch "^(\.env.*|\.git.*|composer\.(json|lock)|package(-lock)?\.json|.*\.(sql|bak|log|zip))$">
+<IfModule mod_authz_core.c>
+Require all denied
+</IfModule>
+</FilesMatch>
+
+Options -Indexes
