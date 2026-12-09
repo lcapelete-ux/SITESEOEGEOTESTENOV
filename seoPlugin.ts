@@ -337,6 +337,15 @@ function faqHtml(items: PageFaq[], title: string): string {
 
 
 
+// Google Analytics (GA4): código de instalação fornecido pela conta do Analytics do cliente.
+const gaHead = () =>
+  `<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PL97H227"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>`;
+
 // Google Tag Manager (carregado só após a primeira interação, para não pesar no desempenho).
 const GTM_IDS = ['GTM-PDCM58V', 'GTM-MXXZJT9F'];
 const gtmHead = () =>
@@ -388,6 +397,7 @@ function renderPage(p: SitePage, ctx: { base: string; css: string[]; gtm: string
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+${gaHead()}
 ${gtmHead()}
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
