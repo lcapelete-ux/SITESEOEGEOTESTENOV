@@ -27,6 +27,11 @@ RewriteRule ^index\.php$ / [R=301,L]
 RewriteRule ^eucalipto-tratado/?$ /tratamento-em-autoclave/ [R=301,L]
 RewriteRule ^madeira-para-construcao-rural/?$ /construcoes-com-eucalipto-tratado/ [R=301,L]
 
+# Endereços antigos usados em anúncios (/eucaliptos/...) -> catálogo de produtos
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^eucaliptos(/.*)?$ /produtos/ [R=301,L,NC]
+
 # 4. Endereços comuns de sites institucionais
 RewriteRule ^(sobre|sobre-nos|quem-somos|empresa|a-empresa|institucional)/?$ /sobre-a-empresa/ [R=301,L,NC]
 RewriteRule ^(fale-conosco|contatos|orcamento|solicite-orcamento)/?$ /contato/ [R=301,L,NC]
