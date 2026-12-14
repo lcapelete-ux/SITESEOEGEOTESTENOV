@@ -29,17 +29,35 @@ export async function proximoVendedor(source: string, message?: string): Promise
 }
 
 /**
+ * Texto do link clicado, se o Gallyzon Leads (painel.gallyzon.com/js/leads.js) acabou de colocar nele o código
+ * invisível que liga o clique à conversa no painel. Sem o código, devolve undefined.
+ */
+function textoComCodigo(link?: EventTarget | null): string | undefined {
+  try {
+    const href = link instanceof HTMLAnchorElement ? link.getAttribute("href") ?? "" : "";
+    const q = href.indexOf("?");
+    const texto = q >= 0 ? new URLSearchParams(href.slice(q + 1)).get("text") ?? "" : "";
+    return texto.includes("\u2060") ? texto : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
  * Abre o WhatsApp com o próximo vendedor da fila.
  * A janela é aberta na hora do clique (senão o navegador bloqueia como pop-up) e
  * redirecionada assim que o banco responde.
+ * `link`: o link clicado (e.currentTarget), para manter o código do Gallyzon Leads na mensagem.
  */
-export async function abrirWhatsApp(source: string, text?: string): Promise<void> {
+export async function abrirWhatsApp(source: string, text?: string, link?: EventTarget | null): Promise<void> {
+  // Lido na hora do clique: o Gallyzon Leads devolve o link ao normal logo depois
+  const mensagem = textoComCodigo(link) ?? text;
   // No celular não abrimos janela em branco: ela quebra a abertura do aplicativo do WhatsApp.
   // Lá, a própria página segue para o link assim que o banco responde.
   const celular = /Android|iPhone|iPad|iPod|Mobi/i.test(navigator.userAgent);
   const janela = celular ? null : window.open("", "_blank");
   const fone = await proximoVendedor(source, text);
-  const url = `https://wa.me/${fone}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
+  const url = `https://wa.me/${fone}${mensagem ? `?text=${encodeURIComponent(mensagem)}` : ""}`;
   if (janela) janela.location.href = url;
   else window.location.href = url;
 }

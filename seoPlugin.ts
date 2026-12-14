@@ -344,7 +344,10 @@ const gaHead = () =>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-</script>`;
+</script>
+<script src="https://painel.gallyzon.com/js/leads.js" data-gz="gz_59yepy69jthntbeweo5wdw4e" async></script>`;
+
+// Gallyzon Leads (acima, junto do Analytics): envia ao painel os formulários e cliques no WhatsApp, com a origem da visita.
 
 // Google Tag Manager (carregado só após a primeira interação, para não pesar no desempenho).
 const GTM_IDS = ['GTM-PDCM58V', 'GTM-MXXZJT9F'];
