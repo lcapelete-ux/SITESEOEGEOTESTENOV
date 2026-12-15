@@ -414,7 +414,11 @@ ${gtmHead()}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="${base}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="${base}favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="${base}favicon-192x192.png">
 <link rel="icon" type="image/svg+xml" href="${base}favicon.svg">
+<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Blog Eucalyptus Tratados" href="${base}blog/feed.xml">
 ${ctx.css.map((c) => `<link rel="stylesheet" href="${base}${c}">`).join('\n')}
 ${pageLd(p, faq)}
@@ -519,7 +523,11 @@ function notFound(base: string, css: string[]): string {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Página não encontrada | ${esc(B.name)}</title>
 <meta name="robots" content="noindex">
+<link rel="icon" href="${base}favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="96x96" href="${base}favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="${base}favicon-192x192.png">
 <link rel="icon" type="image/svg+xml" href="${base}favicon.svg">
+<link rel="apple-touch-icon" href="${base}apple-touch-icon.png">
 ${css.map((c) => `<link rel="stylesheet" href="${base}${c}">`).join('\n')}
 </head>
 <body class="bg-white text-stone-800 antialiased">
