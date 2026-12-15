@@ -1254,7 +1254,7 @@ export default function App() {
               <div className="space-y-6 mb-10">
                 <a
                   href="https://wa.me/5515996854945"
-                  onClick={(e) => { e.preventDefault(); if (typeof window !== "undefined" && (window as any).dataLayer) (window as any).dataLayer.push({ event: "whatsapp_click", source: "contact_section" }); abrirWhatsApp("contact_section"); }}
+                  onClick={(e) => { e.preventDefault(); if (typeof window !== "undefined" && (window as any).dataLayer) (window as any).dataLayer.push({ event: "whatsapp_click", source: "contact_section" }); abrirWhatsApp("contact_section", undefined, e.currentTarget); }}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-4 group cursor-pointer"
@@ -1448,7 +1448,7 @@ export default function App() {
                   onClick={(e) => {
                     e.preventDefault();
                     if (typeof window !== "undefined" && (window as any).dataLayer) (window as any).dataLayer.push({ event: "whatsapp_click", source: "quote_form" });
-                    abrirWhatsApp("quote_form", "Olá! Gostaria de solicitar um orçamento.");
+                    abrirWhatsApp("quote_form", "Olá! Gostaria de solicitar um orçamento.", e.currentTarget);
                   }}
                   className="mt-3 w-full flex items-center justify-center gap-2 bg-[#25D366] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#128C7E] transition-colors shadow-md"
                 >
@@ -1470,7 +1470,7 @@ export default function App() {
               <Logo />
               <p className="mt-4"><a className="inline-block py-1.5 hover:text-white" href="https://maps.app.goo.gl/6pimRc4R7dyMVghZ7" target="_blank" rel="noopener noreferrer" aria-label="Ver Estrada do Moinho Km 2.1, Laranjal Paulista, no Google Maps">Estrada do Moinho Km 2.1<br />Laranjal Paulista - SP</a></p>
               <p className="mt-2 flex flex-col items-start">
-                <a className="inline-block py-1.5 hover:text-white" href="https://wa.me/5515996854945" target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); abrirWhatsApp("footer"); }}>WhatsApp (15) 99685-4945</a>
+                <a className="inline-block py-1.5 hover:text-white" href="https://wa.me/5515996854945" target="_blank" rel="noopener noreferrer" onClick={(e) => { e.preventDefault(); abrirWhatsApp("footer", undefined, e.currentTarget); }}>WhatsApp (15) 99685-4945</a>
                 <a className="inline-block py-1.5 hover:text-white" href="tel:+551532831253">Tel. (15) 3283-1253</a>
                 <a className="inline-block py-1.5 hover:text-white break-all" href="mailto:vendas@eucalyptustratados.com.br">vendas@eucalyptustratados.com.br</a>
                 <a className="inline-block py-1.5 text-[#A1C913] hover:text-white font-semibold" href="https://share.google/hQkp3RdFSdnMS4v39" target="_blank" rel="noopener noreferrer">★ Avaliações no Google</a>
@@ -1525,7 +1525,7 @@ export default function App() {
           if (typeof window !== 'undefined' && (window as any).dataLayer) {
             (window as any).dataLayer.push({ event: 'whatsapp_click', source: 'floating_button' });
           }
-          abrirWhatsApp('floating_button', 'Olá! Gostaria de solicitar um orçamento.');
+          abrirWhatsApp('floating_button', 'Olá! Gostaria de solicitar um orçamento.', e.currentTarget);
         }}
         target="_blank"
         rel="noopener noreferrer"
