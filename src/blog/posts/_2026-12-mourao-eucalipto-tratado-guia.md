@@ -2,7 +2,7 @@
 title: Mourão de eucalipto tratado: guia completo
 description: Veja como escolher mourão de eucalipto tratado em autoclave para cercas e construções, conferir o laudo de retenção e pedir orçamento em São Paulo.
 h1: Mourão de eucalipto tratado: guia para cercas e construções
-date: 2026-12-21
+date: 2026-12-23
 category: Guias
 whatsapp: Olá! Li o artigo "Mourão de eucalipto tratado: guia para cercas e construções" e quero um orçamento.
 related: cerca-de-eucalipto-tratado, tratamento-em-autoclave, norma-nbr-9480
